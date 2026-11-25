@@ -1567,6 +1567,11 @@ body.adminhtml-auth-login {
  *    Mesure avant correctif : fond rgb(81,73,67), rayon 0, ombre du texte.
  *    Ils prennent le style des secondaires de la section 8. Memes exclusions :
  *    les classes primaires (section 23) et les variantes transparentes voulues.
+ *    S y ajoute « .edit-comment-cancel » : le « Annuler » de la modification
+ *    d un commentaire de commande, de facture ou d avoir est un <button> SANS
+ *    aucune classe de bouton Magento, donc il gardait le gris natif (#e3e3e3,
+ *    bordure #adadad, texte chocolat, angles droits) a cote de son voisin
+ *    « Mettre a jour le commentaire » deja creme.
  *
  * 2. Le bouton d action des fenetres de dialogue (« OK » de « Supprimer les
  *    elements », etc.) : « .modal-popup .modal-footer .action-primary ». Le
@@ -1578,7 +1583,8 @@ body.adminhtml-auth-login {
 
 .action-basic:not(.action-primary):not(.primary):not(.action-quaternary):not(.action-tertiary),
 .abs-action-secondary:not(.action-primary):not(.primary):not(.action-quaternary):not(.action-tertiary),
-button.secondary:not(.action-primary):not(.primary):not(.action-quaternary):not(.action-tertiary) {
+button.secondary:not(.action-primary):not(.primary):not(.action-quaternary):not(.action-tertiary),
+.edit-comment-cancel {
     background-color: var(--mx-admin-surface-muted, #F4F0E8);
     border-color: var(--mx-admin-border-color, #E5E2DC);
     border-radius: var(--mx-admin-radius-control, 10px);
@@ -1588,13 +1594,15 @@ button.secondary:not(.action-primary):not(.primary):not(.action-quaternary):not(
 
 .action-basic:not(.action-primary):not(.primary):not(.action-quaternary):not(.action-tertiary) span,
 .abs-action-secondary:not(.action-primary):not(.primary):not(.action-quaternary):not(.action-tertiary) span,
-button.secondary:not(.action-primary):not(.primary):not(.action-quaternary):not(.action-tertiary) span {
+button.secondary:not(.action-primary):not(.primary):not(.action-quaternary):not(.action-tertiary) span,
+.edit-comment-cancel span {
     color: var(--mx-admin-text, #0F1E4D);
 }
 
 .action-basic:not(.action-primary):not(.primary):not(.action-quaternary):not(.action-tertiary):hover,
 .abs-action-secondary:not(.action-primary):not(.primary):not(.action-quaternary):not(.action-tertiary):hover,
-button.secondary:not(.action-primary):not(.primary):not(.action-quaternary):not(.action-tertiary):hover {
+button.secondary:not(.action-primary):not(.primary):not(.action-quaternary):not(.action-tertiary):hover,
+.edit-comment-cancel:hover {
     background-color: var(--mx-admin-border-color, #E5E2DC);
     border-color: var(--mx-admin-border-color, #E5E2DC);
 }

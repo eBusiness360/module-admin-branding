@@ -3,6 +3,10 @@
 ## [Non publié]
 
 ### Corrigé
+- « Annuler » de la modification d'un commentaire de commande, de facture ou
+  d'avoir (`.edit-comment-cancel`) : un `<button>` sans aucune classe de bouton
+  Magento, resté gris natif (`#e3e3e3`, angles droits) à côté de « Mettre à jour
+  le commentaire » déjà crème. Même style secondaire.
 - Deux familles de boutons encore en chocolat du thème (`#514943`) :
   - **Boutons qui n'ont que `.action-basic`** (ou `.abs-action-secondary`,
     `button.secondary`), sans classe primaire : ex. « Générateur par IA » du
