@@ -1,6 +1,6 @@
 # Changelog
 
-## [Non publié]
+## [2.0.6] — 2026-11-25
 
 ### Modifié
 - Cinq lots issus d'un audit de l'admin (une quarantaine d'écrans et d'états),
