@@ -1630,3 +1630,29 @@ button.secondary:not(.action-primary):not(.primary):not(.action-quaternary):not(
     background: var(--mx-admin-accent-hover, #0B1426);
     border-color: var(--mx-admin-accent-hover, #0B1426);
 }
+
+
+/* == 29. Grilles : sous-tableau d Amasty Order Grid == */
+
+/*
+ * La colonne « Product details » d Amasty Order Grid affiche, dans une cellule
+ * de la grille des commandes, un tableau a lui
+ * (« <table class="amogrid-table-container"> »). Son module pose en chocolat
+ * les en-tetes de ce tableau : « .amogrid-table-container .amogrid-th »
+ * (0,2,0), et deux variantes au survol de la ligne (« :hover », « _odd-row »),
+ * jusqu a (0,4,0). Ces regles l emportaient sur la section 11 (« .data-grid
+ * thead th », 0,1,2) : fond #514943 et cadre #8a837f dans la charte marine.
+ * Mesure avant correctif : fond rgb(81,73,67), cadre rgb(138,131,127).
+ *
+ * Meme habillage que les autres en-tetes de tableau (section 11), avec la
+ * specificite qu il faut (« :not(.-weee) » compte pour une classe). La variante
+ * « .-weee » (taxes ecologiques) est exclue : Amasty la veut SANS fond ni cadre.
+ */
+
+.amogrid-table-container:not(.-weee) .amogrid-th,
+.amogrid-table-container:not(.-weee) .amogrid-tr._odd-row .amogrid-th,
+.amogrid-table-container:not(.-weee) .amogrid-tr:hover .amogrid-th {
+    background-color: var(--mx-admin-header-bg, #0B1426);
+    border: var(--mx-admin-border-width, 1px) solid var(--mx-admin-header-bg, #0B1426);
+    color: var(--mx-admin-header-text, #FFFFFF);
+}

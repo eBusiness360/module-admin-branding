@@ -3,6 +3,11 @@
 ## [Non publié]
 
 ### Corrigé
+- Sous-tableau « Product details » d'Amasty Order Grid, dans la grille des
+  commandes : ses en-têtes restaient en chocolat (`.amogrid-table-container
+  .amogrid-th`, plus spécifique que nos règles d'en-tête de grille). Ils
+  passent en marine comme tous les autres en-têtes de tableau, au repos comme
+  au survol. La variante `.-weee` (taxes écologiques, sans fond) est exclue.
 - « Annuler » de la modification d'un commentaire de commande, de facture ou
   d'avoir (`.edit-comment-cancel`) : un `<button>` sans aucune classe de bouton
   Magento, resté gris natif (`#e3e3e3`, angles droits) à côté de « Mettre à jour
