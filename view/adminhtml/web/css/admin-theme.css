@@ -1656,3 +1656,279 @@ button.secondary:not(.action-primary):not(.primary):not(.action-quaternary):not(
     border: var(--mx-admin-border-width, 1px) solid var(--mx-admin-header-bg, #0B1426);
     color: var(--mx-admin-header-text, #FFFFFF);
 }
+
+
+/* == 30. Liens == */
+
+/*
+ * Le theme n a qu une regle pour tous ses liens : « a { color: #007bdb } » et
+ * ses etats (:visited, :hover, :active). La section 3 ne recolore que
+ * « a:not([class]) » dans les sections et les grilles ; tout lien portant une
+ * classe restait bleu natif : « View » et « Edit » de la colonne Action de
+ * chaque grille, « Details » des extensions, « Close » du panneau Colonnes...
+ * On recolore donc tous les liens, a specificite egale a celle du theme (notre
+ * feuille est servie apres la sienne) : un lien qui pose SA couleur par une
+ * classe (menu, pied de page, boutons-liens) la garde.
+ */
+
+a,
+a:visited,
+a:hover,
+a:active,
+a:focus {
+    color: var(--mx-admin-link, #1E4FA3);
+}
+
+/*
+ * Les « boutons-liens » du theme (« Annuler », « Fermer »...) sont des
+ * <button class="action-tertiary"> : meme bleu, pose a (0,1,0) puis (0,2,0)
+ * pour leurs etats. Idem pour la fleche et le libelle du declencheur « Select »
+ * des lignes de grille, et pour l action de pied de liste deroulante.
+ */
+
+.action-tertiary,
+.action-tertiary:hover,
+.action-tertiary:active,
+.action-tertiary:focus,
+.abs-action-tertiary,
+button.tertiary,
+.data-grid td .action-select,
+.data-grid td .action-select:hover,
+.selectmenu-items li:last-child .selectmenu-item-action,
+.selectmenu-items li:last-child .selectmenu-item-action:visited,
+.selectmenu-items li:last-child .selectmenu-item-action:hover,
+.selectmenu-items li:last-child .selectmenu-item-action:active {
+    color: var(--mx-admin-link, #1E4FA3);
+}
+
+.data-grid td .action-select:after,
+.data-grid td .action-select:hover:after {
+    border-top-color: var(--mx-admin-link, #1E4FA3);
+}
+
+
+/* == 31. Pagination et selecteurs == */
+
+/*
+ * Les fleches precedent / suivant n ont pas « .action-default » : elles
+ * tombent sur la regle « button » du theme (fond #e3e3e3, bordure #adadad,
+ * texte chocolat) que la section 8 n atteignait pas. Meme habillage que les
+ * boutons secondaires.
+ */
+
+.admin__data-grid-pager .action-previous,
+.admin__data-grid-pager .action-next {
+    background-color: var(--mx-admin-surface-muted, #F4F0E8);
+    border-color: var(--mx-admin-border-color, #E5E2DC);
+    color: var(--mx-admin-text, #0F1E4D);
+}
+
+.admin__data-grid-pager .action-previous:hover:not(.disabled),
+.admin__data-grid-pager .action-next:hover:not(.disabled) {
+    background-color: var(--mx-admin-border-color, #E5E2DC);
+}
+
+/*
+ * Le composant « .selectmenu » (nombre par page) et le declencheur « Actions »
+ * (« .action-select-wrap .action-select ») ont leur bordure et leur bande de
+ * fleche (le pseudo-element « :before », fond #e3e3e3) en gris natif, alors que
+ * les champs voisins sont en bordure de charte.
+ */
+
+.selectmenu,
+.action-select-wrap .action-select {
+    border-color: var(--mx-admin-border-color, #E5E2DC);
+}
+
+.selectmenu-toggle:before {
+    background-color: var(--mx-admin-surface-muted, #F4F0E8);
+    border-left-color: var(--mx-admin-border-color, #E5E2DC);
+}
+
+.action-select-wrap .action-select:before {
+    background-color: var(--mx-admin-surface-muted, #F4F0E8);
+    border-color: var(--mx-admin-border-color, #E5E2DC);
+}
+
+.selectmenu-items li:hover,
+.notifications-entry:hover,
+.search-global-field .search-global-menu > li._active {
+    background-color: var(--mx-admin-surface-alt, #F3F6FC);
+}
+
+
+/* == 32. Menus deroules : etat ouvert == */
+
+/*
+ * Un menu ouvert prenait la bordure bleue du theme (#007bdb) et une ombre
+ * noire diffuse (1px 1px 5px 50%), sur un panneau a angles droits : menu
+ * utilisateur, notifications, recherche globale, Colonnes, Exporter, « par
+ * page », « Actions ». Le declencheur ouvert et son panneau passent en accent,
+ * le panneau prend une ombre douce et ses angles du bas arrondis (le haut
+ * reste carre : il prolonge le declencheur).
+ */
+
+.admin__action-dropdown-wrap.active .admin__action-dropdown,
+.admin__action-dropdown-wrap._active .admin__action-dropdown,
+.admin-user._active .admin__action-dropdown,
+.admin-user.active .admin__action-dropdown,
+.notifications-wrapper.active .notifications-action,
+.search-global-field._active .search-global-input,
+.action-select-wrap .action-select._active,
+.action-select-wrap._active .action-select,
+.selectmenu._active {
+    border-color: var(--mx-admin-accent, #0F1E4D);
+    box-shadow: none;
+}
+
+.action-select-wrap .action-select._active:before,
+.action-select-wrap._active .action-select:before,
+.selectmenu._active .selectmenu-toggle:before {
+    border-color: var(--mx-admin-accent, #0F1E4D) var(--mx-admin-accent, #0F1E4D) var(--mx-admin-accent, #0F1E4D) var(--mx-admin-border-color, #E5E2DC);
+}
+
+.admin__action-dropdown-menu,
+.search-global-field .search-global-menu,
+.selectmenu-items,
+.action-select-wrap .action-menu {
+    border-color: var(--mx-admin-accent, #0F1E4D);
+    border-radius: 0 0 var(--mx-admin-radius-control, 10px) var(--mx-admin-radius-control, 10px);
+    box-shadow: 0 8px 24px rgba(15, 30, 77, .14);
+}
+
+
+/* == 33. Tableau de bord : bouton Reporting et onglets == */
+
+/*
+ * « Go to Advanced Reporting » : bleu #007dbd natif, angles droits. C est un
+ * bouton d action principale du tableau de bord : accent et pilule.
+ */
+
+.action-advanced-reports,
+.action-advanced-reports:hover,
+.action-advanced-reports:active,
+.action-advanced-reports:focus {
+    background: var(--mx-admin-accent, #0F1E4D);
+    border-color: var(--mx-admin-accent, #0F1E4D);
+    border-radius: var(--mx-admin-radius-pill, 999px);
+    box-shadow: none;
+    color: var(--mx-admin-on-accent, var(--mx-admin-header-text, #FFFFFF));
+    text-shadow: none;
+}
+
+.action-advanced-reports:hover,
+.action-advanced-reports:active,
+.action-advanced-reports:focus {
+    background: var(--mx-admin-accent-hover, #0B1426);
+    border-color: var(--mx-admin-accent-hover, #0B1426);
+}
+
+/*
+ * Onglets du tableau de bord (« .tabs-horiz », jQuery UI) : fond #e3e3e3,
+ * bordure #adadad, libelle chocolat (#41362f), angles droits. L onglet actif
+ * est blanc, surmonte d un filet de 4px (section 35).
+ */
+
+.tabs-horiz .ui-state-default {
+    background-color: var(--mx-admin-surface-muted, #F4F0E8);
+    border-color: var(--mx-admin-border-color, #E5E2DC);
+    border-radius: var(--mx-admin-radius-control, 10px) var(--mx-admin-radius-control, 10px) 0 0;
+}
+
+.tabs-horiz .ui-state-active {
+    background-color: var(--mx-admin-surface, #FFFFFF);
+}
+
+.tabs-horiz .ui-tabs-anchor,
+.tabs-horiz .ui-tabs-anchor:hover {
+    color: var(--mx-admin-text, #0F1E4D);
+}
+
+/* Onglets du panneau Colonnes (Amasty Product Grid). */
+
+.ampgrid-tabs-container .ampgrid-label {
+    border-color: var(--mx-admin-border-color, #E5E2DC);
+    border-radius: var(--mx-admin-radius-control, 10px) var(--mx-admin-radius-control, 10px) 0 0;
+    color: var(--mx-admin-text, #0F1E4D);
+}
+
+.ampgrid-tabs-container .ampgrid-tab._selected + .ampgrid-label {
+    background-color: var(--mx-admin-surface-muted, #F4F0E8);
+}
+
+
+/* == 34. Boutons sans aucune classe == */
+
+/*
+ * Un <button> nu retombe sur la regle « button » du theme : gris #e3e3e3,
+ * bordure #adadad, texte chocolat, angles droits. C est le cas des boutons de
+ * « Cache Management » (« Flush Catalog Images Cache »...), meme famille que le
+ * « Annuler » du commentaire de commande. Ils prennent le style secondaire.
+ * « :not([class]) » : un bouton qui porte une classe est habille par les
+ * sections 8, 23 et 28, jamais par celle-ci.
+ */
+
+button:not([class]) {
+    background-color: var(--mx-admin-surface-muted, #F4F0E8);
+    border-color: var(--mx-admin-border-color, #E5E2DC);
+    border-radius: var(--mx-admin-radius-control, 10px);
+    color: var(--mx-admin-text, #0F1E4D);
+    text-shadow: none;
+}
+
+button:not([class]):hover {
+    background-color: var(--mx-admin-border-color, #E5E2DC);
+    border-color: var(--mx-admin-border-color, #E5E2DC);
+}
+
+
+/* == 35. L orange de la charte == */
+
+/*
+ * Le theme a son propre orange (#eb5202), a quelques points de celui du menu
+ * actif de la charte. On l aligne sur « --mx-admin-menu-active » partout ou il
+ * souligne un etat actif ou une valeur cle : filet de l onglet de tableau de
+ * bord actif, element actif de la navigation de configuration, filet du bouton
+ * « Filtres » ouvert, chiffres cles du tableau de bord, icone des alertes.
+ * Les chiffres sont en grande taille : le contraste de cet orange sur blanc
+ * (3.2:1) y suffit, il ne conviendrait pas a du texte courant.
+ */
+
+.tabs-horiz .ui-state-active .ui-tabs-anchor {
+    border-top-color: var(--mx-admin-menu-active, #F26322);
+}
+
+.admin__page-nav-item._active,
+.admin__page-nav-item.ui-state-active {
+    border-color: var(--mx-admin-menu-active, #F26322);
+}
+
+.data-grid-filters-action-wrap .action-default._active:after {
+    background-color: var(--mx-admin-menu-active, #F26322);
+}
+
+.dashboard-totals-item:first-child .price,
+.dashboard-item-primary:first-child .dashboard-sales-value {
+    color: var(--mx-admin-menu-active, #F26322);
+}
+
+.message-warning:before {
+    color: var(--mx-admin-warning, #F26322);
+}
+
+/*
+ * Titres du panneau de notifications : orange #ef672f pour une alerte critique
+ * (« .notifications-critical »), un autre ton pour les autres. Ce sont des
+ * textes courants de 12px : l orange vif de la charte n y atteindrait pas
+ * 4.5:1. Texte de charte pour tous, et teinte foncee de l orange (celle du
+ * texte sur fond d alerte, --mx-admin-warning-text) pour le critique, qui
+ * garde ainsi son signal.
+ */
+
+.notifications-entry .notifications-entry-title {
+    color: var(--mx-admin-text, #0F1E4D);
+}
+
+.notifications-critical .notifications-entry-title {
+    color: var(--mx-admin-warning-text, #8A3410);
+}

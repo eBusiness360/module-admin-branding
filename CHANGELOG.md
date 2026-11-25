@@ -2,6 +2,37 @@
 
 ## [Non publié]
 
+### Modifié
+- Cinq lots issus d'un audit de l'admin (une quarantaine d'écrans et d'états),
+  tous ramenés aux couleurs de la charte, sans variable nouvelle :
+  - **Liens** : le thème n'a qu'une règle `a { color: #007bdb }` ; seul
+    `a:not([class])` était recoloré. Tous les liens prennent
+    `--mx-admin-link` (« View » / « Edit » des grilles, « Details » des
+    extensions…), ainsi que les boutons-liens `.action-tertiary` (« Annuler »,
+    « Fermer »), le déclencheur « Select » des lignes de grille et l'action de
+    pied de liste déroulante. Un lien qui pose sa propre couleur par une
+    classe (menu, pied de page) la garde. Point de contact large, voulu : à
+    garder en tête avec les extensions d'un projet.
+  - **Pagination et sélecteurs** : flèches précédent / suivant (crème au lieu de
+    `#e3e3e3`), bordure et bande de flèche du sélecteur « par page » et du
+    déclencheur « Actions », survol des listes en `--mx-admin-surface-alt`.
+  - **Menus ouverts** (utilisateur, notifications, recherche globale, Colonnes,
+    Exporter, « par page », « Actions ») : bordure en accent au lieu du bleu
+    `#007bdb`, ombre noire diffuse remplacée par une ombre douce, angles du bas
+    arrondis (le haut prolonge le déclencheur).
+  - **Tableau de bord** : bouton « Go to Advanced Reporting » (bleu natif) en
+    accent et pilule ; onglets `.tabs-horiz` et onglets du panneau Colonnes
+    d'Amasty Product Grid en crème, angles du haut arrondis, texte de charte.
+  - **Boutons sans classe** (`button:not([class])`) : crème au lieu du gris natif
+    (gestionnaire de cache : « Flush Catalog Images Cache »…).
+- **Orange de la charte** : `--mx-admin-menu-active` remplace l'orange natif
+  `#eb5202` sur le filet de l'onglet actif et du bouton « Filtres » ouvert,
+  l'élément actif de la navigation de configuration et les chiffres clés du
+  tableau de bord ; `--mx-admin-warning` sur l'icône des alertes. Les titres du
+  panneau de notifications passent en texte de charte (teinte foncée de
+  l'orange pour une alerte critique), l'orange vif n'y atteignant pas le
+  contraste du texte courant. Réglables par Admin Branding PRO.
+
 ### Corrigé
 - Sous-tableau « Product details » d'Amasty Order Grid, dans la grille des
   commandes : ses en-têtes restaient en chocolat (`.amogrid-table-container
