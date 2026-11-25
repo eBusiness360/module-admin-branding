@@ -1,5 +1,22 @@
 # Changelog
 
+## [Non publié]
+
+### Corrigé
+- Deux familles de boutons encore en chocolat du thème (`#514943`) :
+  - **Boutons qui n'ont que `.action-basic`** (ou `.abs-action-secondary`,
+    `button.secondary`), sans classe primaire : ex. « Générateur par IA » du
+    module MageWorx SEO AI sur une page catégorie, à côté de ses deux frères
+    « Améliorer avec l'IA » (`action-primary action-basic`), déjà marine. Ce
+    sont des boutons secondaires : surface crème, texte de la charte, angles
+    arrondis, sans ombre de texte. Exclus : classes primaires et variantes
+    transparentes voulues (`.action-quaternary`, `.action-tertiary`).
+  - **Bouton d'action des fenêtres de dialogue** (« OK » de « Supprimer les
+    éléments », etc.) : le thème le pose à `.modal-popup .modal-footer
+    .action-primary`, spécificité (0,3,0), qui l'emportait sur notre
+    `.action-primary`. Pilule d'accent, comme « Enregistrer ». Les dialogues
+    jQuery UI (`.ui-dialog .action-primary`) sont dans le même cas.
+
 ## [2.0.5] — 2026-11-09
 
 ### Corrigé
