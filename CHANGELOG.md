@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.0.7] - 2026-12-02 — Maxcode Core installé avec le module
+
+### Modifié
+- `maxcode/module-core` (^1.0.11) est requis par composer et `Maxcode_Core` figure dans la `sequence` du module : Maxcode Core est toujours installé avec lui.
+
 ## [2.0.6] — 2026-11-25
 
 ### Modifié
