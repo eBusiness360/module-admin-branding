@@ -1932,3 +1932,38 @@ button:not([class]):hover {
 .notifications-critical .notifications-entry-title {
     color: var(--mx-admin-warning-text, #8A3410);
 }
+
+
+/* == 36. Anciens boutons « scalable » des tableaux d options == */
+
+/*
+ * Gerer les options d un attribut (Stores > Attributs > Produit) : « Supprimer »
+ * de chaque ligne et « Reinitialiser "Par defaut" » sont des
+ * <button class="action- scalable delete delete-option"> et
+ * <button class="action- scalable reset">. Leur classe « action- » (tiret final)
+ * n est celle d aucun bouton Magento : aucune section ci-dessus ne les atteint,
+ * ils gardent la regle « button » du theme (gris #e3e3e3, bordure #adadad, texte
+ * chocolat, angles droits) a cote de « Ajouter une option », deja en pilule marine.
+ * Meme style secondaire que les autres boutons : surface creme, texte de la charte,
+ * angles arrondis. « Supprimer » n est pas le bouton destructif de la barre
+ * d actions (section 23) : une ligne de tableau reste un geste courant.
+ */
+
+button.scalable.delete-option,
+button.scalable.reset {
+    background-color: var(--mx-admin-surface-muted, #F4F0E8);
+    background-image: none;
+    border-color: var(--mx-admin-border-color, #E5E2DC);
+    border-radius: var(--mx-admin-radius-control, 10px);
+    color: var(--mx-admin-text, #0F1E4D);
+    text-shadow: none;
+}
+
+button.scalable.delete-option:hover,
+button.scalable.delete-option:focus,
+button.scalable.reset:hover,
+button.scalable.reset:focus {
+    background-color: var(--mx-admin-border-color, #E5E2DC);
+    border-color: var(--mx-admin-border-color, #E5E2DC);
+    color: var(--mx-admin-text, #0F1E4D);
+}

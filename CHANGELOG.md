@@ -1,5 +1,14 @@
 # Changelog
 
+## [Non publié]
+
+### Corrigé
+- « Supprimer » de chaque ligne et « Réinitialiser "Par défaut" » du tableau « Gérer les options »
+  d'un attribut (`button.scalable.delete-option`, `button.scalable.reset`) : leur classe `action-`
+  (tiret final) n'est celle d'aucun bouton Magento, aucune règle du module ne les atteignait, ils
+  restaient gris `#e3e3e3`, angles droits, à côté d'« Ajouter une option » déjà en pilule marine.
+  Même style secondaire que les autres boutons : surface crème, texte de la charte, angles arrondis.
+
 ## [2.0.7] - 2026-12-02 — Maxcode Core installé avec le module
 
 ### Modifié
