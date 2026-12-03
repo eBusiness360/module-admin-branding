@@ -1,6 +1,6 @@
 # Changelog
 
-## [Non publié]
+## [2.0.8] — 2026-12-03
 
 ### Corrigé
 - « Supprimer » de chaque ligne et « Réinitialiser "Par défaut" » du tableau « Gérer les options »
