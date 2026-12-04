@@ -1992,3 +1992,16 @@ button.scalable.reset:focus {
     white-space: normal;
 }
 
+/*
+ * Meme fenetre : le trait qui separe deux champs (section 4,
+ * « .admin__fieldset > .admin__field + .admin__field ») est pose en haut du champ
+ * suivant. Dans les fieldsets de cette fenetre, le coeur n y met aucun
+ * rembourrage : 3rem d air au-dessus du trait (marge basse du champ precedent) et
+ * 1 px en dessous, le bouton « Choisir un fichier » touchait le trait. Le champ
+ * suivant reprend un rembourrage haut du meme ordre que l air du dessus.
+ */
+
+#product_composite_configure_form .admin__fieldset > .admin__field + .admin__field {
+    padding-top: 3.5rem;
+}
+

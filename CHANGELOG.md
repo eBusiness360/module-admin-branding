@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.10] — 2026-12-04
+
+### Corrigé
+- Fenêtre « Configurer le produit » (nouvelle commande, devis) : le trait qui sépare deux champs
+  (`.admin__fieldset > .admin__field + .admin__field`) restait collé au champ suivant, le bouton
+  « Choisir un fichier » touchait le trait (environ 38 px d'air au-dessus, 1 px en dessous). Le champ
+  qui suit un trait reçoit un rembourrage haut de 3,5rem dans cette fenêtre : environ 38 px au-dessus,
+  36 px en dessous.
+
 ## [2.0.9] — 2026-12-04
 
 ### Corrigé
