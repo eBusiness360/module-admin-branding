@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.9] — 2026-12-04
+
+### Corrigé
+- Fenêtre « Configurer le produit » (nouvelle commande, devis) : le titre d'une option « fichier à
+  télécharger » débordait de sa colonne et recouvrait le bouton « Choisir un fichier ». Le gabarit du
+  cœur écrit ce titre directement dans le `<label>`, sans `<span>`, alors que le thème pose
+  `white-space: nowrap` sur tout `.admin__field-label` et ne rend le retour à la ligne qu'au `<span>`.
+  Le libellé revient à la ligne dans sa colonne ; un libellé d'une ligne garde sa hauteur de 32 px.
+  Vaut pour tout libellé de champ sans `<span>`.
+
 ## [2.0.8] — 2026-12-03
 
 ### Corrigé

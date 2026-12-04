@@ -1967,3 +1967,28 @@ button.scalable.reset:focus {
     border-color: var(--mx-admin-border-color, #E5E2DC);
     color: var(--mx-admin-text, #0F1E4D);
 }
+
+
+/* == 37. Libelles de champ longs sans <span> == */
+
+/*
+ * Fenetre « Configurer le produit » (commande, devis) : le gabarit du coeur de
+ * l option « fichier a telecharger » (catalog/product/composite/fieldset/options/
+ * type/file.phtml) ecrit le titre directement dans le <label>, sans <span>. Or le
+ * theme pose « white-space: nowrap » sur tout .admin__field-label hors
+ * .admin__field-option et ne rend le retour a la ligne qu au <span> interieur
+ * (forms/_fields.less). Sans <span>, un titre long ne passe jamais a la ligne : il
+ * deborde de sa colonne de 120 px et recouvre le bouton « Choisir un fichier ».
+ * Le libelle revient a la ligne dans sa colonne. L interligne de 3,2rem du theme
+ * (hauteur d un champ sur une ligne) est repris en rembourrage : un libelle d une
+ * ligne garde sa hauteur de 32 px, un libelle long se resserre au lieu de s empiler.
+ */
+
+.admin__field:not(.admin__field-option) > .admin__field-label {
+    line-height: 2rem;
+    overflow-wrap: anywhere;
+    padding-bottom: .6rem;
+    padding-top: .6rem;
+    white-space: normal;
+}
+
