@@ -2005,3 +2005,68 @@ button.scalable.reset:focus {
     padding-top: 3.5rem;
 }
 
+
+/* == 38. Nouvelle commande : traits, espacements, boutons utilitaires == */
+
+/*
+ * Ecran « Nouvelle commande » (Ventes > Commandes > Creer). Trois defauts mesures :
+ *
+ * 1. Le trait entre deux champs (section 4) est pose en haut du champ suivant, qui
+ *    n a aucun rembourrage dans ces formulaires : le trait touchait le libelle
+ *    (0 px dessous) alors que la marge basse du champ precedent laissait 30 px
+ *    dessus. Le trait est recentre : 1,5rem de marge au-dessus, 1,5rem de
+ *    rembourrage en dessous.
+ * 2. Dans les fieldsets d adresse et de compte, le theme decale chaque champ de
+ *    -30 px (marge gauche) et rend le libelle 30 px plus a droite. Le trait, pose
+ *    en bordure du champ, debordait donc de 30 px a gauche du contenu, jusque sur
+ *    le bord de la carte. Il devient un filet de fond qui commence a l aplomb des
+ *    libelles.
+ * 3. « Email » partage sa ligne avec « Group » (flottant a gauche) : un trait
+ *    au-dessus de lui seul coupait la ligne en deux. Il n en porte plus.
+ *
+ * Meme logique pour les boutons-liens utilitaires (« Valider le numero de TVA »,
+ * « Obtenir les modes de livraison ») : le theme les rend sans rembourrage (hauteur
+ * 21 px, texte colle au cadre) ; ils prennent la taille des boutons secondaires
+ * (33 px, comme « Mettre a jour les modifications »).
+ *
+ * Le cadre de la colonne laterale, gris du theme (#e3e3e3), passe a la couleur de
+ * bordure de la charte avec les angles arrondis des cartes.
+ *
+ * Portee : .page-create-order. La fenetre « Configurer le produit » (hors de ce
+ * conteneur) garde son propre reglage (section 37).
+ */
+
+.page-create-order .admin__fieldset > .admin__field {
+    margin-bottom: 1.5rem;
+}
+
+.page-create-order .admin__fieldset > .admin__field + .admin__field {
+    margin-top: 0;
+    padding-top: 1.5rem;
+}
+
+.page-create-order .order-address > .admin__field + .admin__field,
+.page-create-order .order-choose-address > .admin__field + .admin__field,
+.page-create-order .order-account-information .admin__fieldset > .admin__field + .admin__field {
+    background:
+        linear-gradient(var(--mx-admin-border-color-soft, #F0EDE7), var(--mx-admin-border-color-soft, #F0EDE7))
+        3rem 0 / calc(100% - 3rem) var(--mx-admin-border-width, 1px) no-repeat;
+    border-top: 0;
+}
+
+.page-create-order .order-account-information .admin__fieldset > .admin__field.field-email {
+    background: none;
+    padding-top: 0;
+}
+
+.page-create-order :is(button, a).action-default:not(.primary):not(.cancel):not(.action-secondary):not(.action-quaternary):not(.action-tertiary) {
+    font-size: 1.4rem;
+    font-weight: 600;
+    padding: .6rem 1.4rem;
+}
+
+.page-create-order .order-sidebar {
+    border-color: var(--mx-admin-border-color, #E5E2DC);
+    border-radius: var(--mx-admin-radius-surface, 12px);
+}
+

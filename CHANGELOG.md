@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.0.11] — 2026-12-04
+
+### Corrigé
+- Écran « Nouvelle commande » : traits, espacements et boutons utilitaires (section 38 du CSS, limitée à
+  `.page-create-order`).
+  - Le trait entre deux champs touchait le libellé du champ suivant (0 px dessous, 30 px dessus) : il est
+    recentré (1,5rem de chaque côté).
+  - Dans les fieldsets d'adresse et de compte, le trait débordait de 30 px à gauche du contenu, jusque sur le
+    bord de la carte : il commence désormais à l'aplomb des libellés.
+  - « Email » partage sa ligne avec « Group » : il ne porte plus de trait au-dessus de lui seul.
+  - Boutons-liens « Valider le numéro de TVA » et « Obtenir les modes de livraison » : 21 px de haut, texte collé
+    au cadre ; ils prennent la taille des boutons secondaires (33 px).
+  - Cadre de la colonne latérale : gris du thème (`#e3e3e3`) remplacé par la bordure de la charte, angles arrondis.
+
 ## [2.0.10] — 2026-12-04
 
 ### Corrigé
