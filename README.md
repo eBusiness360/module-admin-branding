@@ -138,6 +138,8 @@ bump.
 | `--mx-admin-page-bg` | `#FAF8F4` | page background |
 | `--mx-admin-login-bg` | `#0B1426` | sign-in page background, behind the card |
 | `--mx-admin-login-frame` | `#F26322` | sign-in card outline and "Welcome…" heading |
+| `--mx-admin-loader-bg` | `#FFFFFF` | tile behind the loading indicator |
+| `--mx-admin-loader-image` | bundled `images/loader.svg` | image of the loading indicator (a `url()`) |
 | `--mx-admin-surface-muted` | `#F4F0E8` | secondary surfaces (configuration navigation, grid toolbars, modal headers) |
 | `--mx-admin-surface-alt` | `#F3F6FC` | alternate grid rows (very light blue) |
 | `--mx-admin-menu-label` | `#8891A8` | submenu group titles |

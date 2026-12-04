@@ -2070,3 +2070,84 @@ button.scalable.reset:focus {
     border-radius: var(--mx-admin-radius-surface, 12px);
 }
 
+
+/* ==========================================================================
+ * 39. Indicateur de chargement aux couleurs de la charte
+ * ==========================================================================
+ *
+ * Remplace le GIF gris a 12 rayons (loader-1.gif) et le spinner a 8 barres du
+ * cœur par un meme dessin : le « eB » de la marque en filigrane qui respire, un
+ * anneau fin, et un point orange qui en fait le tour avec sa trainee.
+ *
+ * Le dessin est un SVG anime (../images/loader.svg) : une seule source pour les
+ * quatre emplacements du cœur (grille, masque de chargement, fenetre « popup-
+ * loading », televersement de fichier), pose sur une dalle blanche. Le module Pro
+ * peut remplacer le SVG (--mx-admin-loader-image) et la couleur de la dalle
+ * (--mx-admin-loader-bg). L'animation s'arrete si l'utilisateur a
+ * demande moins de mouvement (prefers-reduced-motion, gere dans le SVG).
+ */
+
+.spinner > span {
+    display: none;
+}
+
+/* Dalle blanche, logo dessus (fond reglable par le module Pro). */
+.spinner {
+    background: var(--mx-admin-loader-image, url("../images/loader.svg")) 50% 50% / contain no-repeat;
+    background-color: var(--mx-admin-loader-bg, #FFFFFF);
+    border-radius: var(--mx-admin-radius-surface, 12px);
+    height: 2em;
+    width: 2em;
+}
+
+.popup-loading {
+    background: var(--mx-admin-loader-bg, #FFFFFF);
+    border-radius: var(--mx-admin-radius-surface, 12px);
+    padding-top: 17rem;
+}
+
+.popup-loading::after {
+    background-image: var(--mx-admin-loader-image, url("../images/loader.svg"));
+    background-size: contain;
+    height: 12.8rem;
+    margin: -6.4rem 0 0 -6.4rem;
+    width: 12.8rem;
+}
+
+.loading-old .loader,
+.loading-mask .loader {
+    background-color: var(--mx-admin-loader-bg, #FFFFFF);
+    background-image: var(--mx-admin-loader-image, url("../images/loader.svg"));
+    background-position: 50% 1.4rem;
+    background-repeat: no-repeat;
+    background-size: 12.8rem;
+    border-radius: var(--mx-admin-radius-surface, 12px);
+    height: 22rem;
+    width: 22rem;
+}
+
+.loading-old p,
+.loading-mask p {
+    margin-top: 17rem;
+}
+
+.file-uploader-spinner {
+    background-image: var(--mx-admin-loader-image, url("../images/loader.svg"));
+    background-size: contain;
+    height: 3rem;
+    width: 3rem;
+}
+
+/* ==========================================================================
+ * 40. Titre de l'ecran « Nouvelle commande »
+ * ==========================================================================
+ *
+ * « Create New Order for <client> in <vue> » est une phrase, pas un nom de page :
+ * a la taille des autres titres (28 px) elle occupe a elle seule la largeur de
+ * l'ecran. Elle passe a 20 px, sur cet ecran seulement.
+ */
+
+.sales-order_create-index .page-title {
+    font-size: 2rem;
+    line-height: 1.3;
+}

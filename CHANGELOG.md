@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.12] — 2026-12-04
+
+### Modifié
+- Indicateur de chargement aux couleurs de la charte (section 39 du CSS, `images/loader.svg`) : le GIF gris à
+  12 rayons et le spinner à 8 barres du cœur sont remplacés par un seul dessin animé — le « eB » de la marque
+  en filigrane qui respire, un anneau fin et un point orange qui en fait le tour. Couvre la grille, le masque
+  de chargement, la fenêtre `popup-loading` et le téléversement de fichier. Animation coupée avec
+  `prefers-reduced-motion`. Le dessin repose sur une dalle blanche, à la taille doublée (spinner 80 px, masque 128 px) ;
+  le module Pro peut en changer la couleur et le SVG (`--mx-admin-loader-bg`, `--mx-admin-loader-image`).
+- Écran « Nouvelle commande » : le titre « Create New Order for … » passe de 28 à 20 px (section 40 du CSS).
+
 ## [2.0.11] — 2026-12-04
 
 ### Corrigé
