@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.0.13] - 2026-12-09 — Onglet Maxcode by eBusiness360.fr
+
+### Modifié
+- Onglet de configuration renommé « Maxcode by eBusiness360.fr ».
+
 ## [2.0.12] — 2026-12-04
 
 ### Modifié
