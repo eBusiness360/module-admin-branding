@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.14] — 2026-12-09
+
+### Corrigé
+- Cartes qui se repliaient sous leur titre quand le cœur y place des éléments flottants (commentaires et totaux
+  des pages Nouvelle livraison, Nouvelle facture, Nouvel avoir) : `display: flow-root` sur `.admin__page-section`,
+  `.admin__fieldset-wrapper` et `.admin__collapsible-block-wrapper`.
+
 ## [2.0.13] - 2026-12-09 — Onglet Maxcode by eBusiness360.fr
 
 ### Modifié

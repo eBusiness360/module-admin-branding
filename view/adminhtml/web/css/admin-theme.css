@@ -224,6 +224,7 @@
     border: var(--mx-admin-border-width, 1px) solid var(--mx-admin-border-color, #E5E2DC);
     border-radius: var(--mx-admin-radius-surface, 12px);
     box-shadow: var(--mx-admin-shadow, none);
+    display: flow-root; /* contient les flottants du cœur (commentaires, totaux) sans couper ombres ni menus */
     margin-bottom: 2rem;
     padding: 2rem 2.4rem;
 }
