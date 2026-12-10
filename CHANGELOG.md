@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.15] — 2026-12-10
+
+### Corrigé
+- Fiche produit : les libellés de champ (Etat, Garantie, Product Owner, Mode d'affichage du prix…) descendaient
+  d'une ligne sous leur champ. Le retour à la ligne forcé (`white-space: normal`, section 37) n'est plus appliqué
+  qu'aux libellés sans `<span>`, ceux de la fenêtre « Configurer le produit ».
+
 ## [2.0.14] — 2026-12-09
 
 ### Corrigé

@@ -1987,9 +1987,21 @@ button.scalable.reset:focus {
 
 .admin__field:not(.admin__field-option) > .admin__field-label {
     line-height: 2rem;
-    overflow-wrap: anywhere;
     padding-bottom: .6rem;
     padding-top: .6rem;
+}
+
+/*
+ * Le retour a la ligne n est autorise que pour les libelles SANS <span>. Avec un
+ * <span> (cas de toute fiche produit), le coeur place devant lui un pseudo-element
+ * « . » de largeur nulle et le <span> occupe 100 % de la colonne : « white-space:
+ * normal » laissait le navigateur couper entre le point et le <span>, qui passait
+ * sur une seconde ligne. Le libelle descendait d une ligne (20 px) sous son champ
+ * (decalage constate sur la fiche produit : Etat, Garantie, Product Owner...).
+ */
+
+.admin__field:not(.admin__field-option) > .admin__field-label:not(:has(span)) {
+    overflow-wrap: anywhere;
     white-space: normal;
 }
 
