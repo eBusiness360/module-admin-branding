@@ -291,8 +291,16 @@
     overflow: hidden;
 }
 
+/*
+ * Le trait est la bordure haute du champ suivant, et le coeur n y met aucun
+ * rembourrage : le champ (cadre de saisie, liste deroulante) touchait le trait
+ * alors que la marge du champ precedent laisse 15 px au-dessus. Meme reglage que
+ * l ecran « Nouvelle commande » (section 38) : 1,5rem sous le trait.
+ */
+
 .admin__fieldset > .admin__field + .admin__field {
     border-top: var(--mx-admin-border-width, 1px) solid var(--mx-admin-border-color-soft, #F0EDE7);
+    padding-top: 1.5rem;
 }
 
 

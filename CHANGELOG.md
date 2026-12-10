@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.16] — 2026-12-10
+
+### Corrigé
+- Fiche produit et autres formulaires : les champs touchaient le trait qui les sépare du champ précédent.
+  Le champ suivant reçoit 1,5 rem de rembourrage sous le trait (comme l'écran « Nouvelle commande »).
+
 ## [2.0.15] — 2026-12-10
 
 ### Corrigé
