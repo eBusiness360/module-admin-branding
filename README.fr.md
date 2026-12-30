@@ -40,7 +40,7 @@ La même grille de produits, dans l'administration Magento d'origine et avec le 
 |---|---|
 | ![Fiche produit](docs/images/admin-product-form.png) | ![Réglages du logo et du favicon](docs/images/config-logo-favicon.png) |
 
-Réglages : **Stores > Configuration > Maxcode > Thème Administration**.
+Réglages : **Stores > Configuration > Maxcode by eBusiness360.fr > Thème Administration**.
 
 ## Installation
 

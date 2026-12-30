@@ -40,7 +40,7 @@ The same product grid, in the stock Magento admin and with the module.
 |---|---|
 | ![Product form](docs/images/admin-product-form.png) | ![Logo and favicon settings](docs/images/config-logo-favicon.png) |
 
-Settings: **Stores > Configuration > Maxcode > Admin Theme**.
+Settings: **Stores > Configuration > Maxcode by eBusiness360.fr > Admin Theme**.
 
 ## Installation
 
