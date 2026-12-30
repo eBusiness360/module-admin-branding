@@ -45,7 +45,7 @@ Settings: **Stores > Configuration > Maxcode > Admin Theme**.
 ## Installation
 
 ```bash
-composer require maxcode/module-admin-branding
+composer require "maxcode/module-admin-branding:*"
 bin/magento setup:upgrade
 bin/magento setup:di:compile
 bin/magento setup:static-content:deploy -f --area adminhtml
